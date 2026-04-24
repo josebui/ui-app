@@ -23,8 +23,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "^0.2.0",
-    "@modelcontextprotocol/sdk": "^1.18.0",
+    "@modelcontextprotocol/ext-apps": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
     "beautiful-mermaid": "^1.1.3",
     "zod": "^3.25.76"
   },

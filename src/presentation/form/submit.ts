@@ -17,6 +17,28 @@ type ToolResultContent = {
   text?: unknown;
 };
 
+type TextContentBlock = {
+  type: "text";
+  text: string;
+};
+
+type HostConversationCapability = {
+  text?: Record<string, never>;
+  image?: Record<string, never>;
+  audio?: Record<string, never>;
+  resource?: Record<string, never>;
+  resourceLink?: Record<string, never>;
+  structuredContent?: Record<string, never>;
+};
+
+type HostDeliveryCapabilities = {
+  updateModelContext?: HostConversationCapability;
+  message?: HostConversationCapability;
+};
+
+const handoffFailureMessage =
+  "Submitted. The next step did not start automatically, so continue from chat instead of resubmitting.";
+
 export type FormSubmissionClient = {
   callServerTool(params: {
     name: string;
@@ -26,15 +48,18 @@ export type FormSubmissionClient = {
     content?: unknown;
     structuredContent?: unknown;
   }>;
+  getHostCapabilities?: () => HostDeliveryCapabilities | undefined;
+  updateModelContext?: (params: {
+    content?: TextContentBlock[];
+    structuredContent?: Record<string, unknown>;
+  }) => Promise<Record<string, unknown>>;
   sendMessage(params: {
     role: "user";
-    content: Array<{
-      type: "text";
-      text: string;
-    }>;
+    content: TextContentBlock[];
   }): Promise<{
     isError?: boolean;
   }>;
+  requestTeardown?: (params?: Record<string, never>) => Promise<void>;
 };
 
 export type FormSubmissionResult =
@@ -61,6 +86,47 @@ export function getToolErrorMessage(result: { content?: unknown }): string {
   }
 
   return "Failed to submit the form response.";
+}
+
+function buildNextTurnContent(nextTurnMessage: string): TextContentBlock[] {
+  return [{ type: "text", text: nextTurnMessage }];
+}
+
+async function tryUpdateModelContext(
+  client: FormSubmissionClient,
+  formPayload: FormPayload,
+  values: Record<string, unknown>,
+  fieldLabels: Record<string, string>,
+  nextTurnMessage: string,
+): Promise<boolean> {
+  const hostCapabilities = client.getHostCapabilities?.();
+
+  if (!hostCapabilities?.updateModelContext || !client.updateModelContext) {
+    return false;
+  }
+
+  const updateResult = await client.updateModelContext({
+    content: buildNextTurnContent(nextTurnMessage),
+    structuredContent: {
+      widgetId: formPayload.widgetId ?? "dynamic-form",
+      title: formPayload.title,
+      values,
+      fieldLabels,
+      nextTurnMessage,
+    },
+  });
+
+  if (updateResult.isError === true) {
+    return false;
+  }
+
+  try {
+    await client.requestTeardown?.({});
+  } catch {
+    // Teardown is best effort. A host may ignore or reject it without invalidating the submission.
+  }
+
+  return true;
 }
 
 export async function submitFormResponse(
@@ -121,18 +187,37 @@ export async function submitFormResponse(
         fieldLabels,
       );
 
+  try {
+    const contextUpdated = await tryUpdateModelContext(
+      client,
+      formPayload,
+      values,
+      fieldLabels,
+      nextTurnMessage,
+    );
+
+    if (contextUpdated) {
+      return {
+        kind: "success",
+        statusMessage: "Submitted. Context updated for the next turn.",
+        submitted: true,
+      };
+    }
+  } catch {
+    // Fall back to sending a user message when silent context updates fail.
+  }
+
   let messageResult;
 
   try {
     messageResult = await client.sendMessage({
       role: "user",
-      content: [{ type: "text", text: nextTurnMessage }],
+      content: buildNextTurnContent(nextTurnMessage),
     });
   } catch {
     return {
       kind: "message-error",
-      statusMessage:
-        "Submitted. The next step did not start automatically, so continue from chat instead of resubmitting.",
+      statusMessage: handoffFailureMessage,
       submitted: true,
     };
   }
@@ -140,8 +225,7 @@ export async function submitFormResponse(
   if (messageResult.isError) {
     return {
       kind: "message-error",
-      statusMessage:
-        "Submitted. The next step did not start automatically, so continue from chat instead of resubmitting.",
+      statusMessage: handoffFailureMessage,
       submitted: true,
     };
   }

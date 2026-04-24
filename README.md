@@ -7,7 +7,7 @@ Local MCP UI server and inline app for VS Code GitHub Copilot.
 Prove two things in Copilot Chat:
 
 1. A local MCP tool can render a rich inline widget.
-2. Using the widget sends a response back to the MCP server and hands off a next-turn message to the chat host.
+2. Using the widget sends a response back to the MCP server and hands off the next-turn context to the host.
 
 ## Project shape
 
@@ -270,7 +270,7 @@ If you do not want to link it globally yet, you can still register the built ser
 1. Copilot Chat renders the inline widget.
 2. The schema determines what controls are rendered.
 3. Clicking submit calls the second MCP tool.
-4. Submitting the widget completes the current UI turn and hands a next-turn message to the host chat interface.
+4. Submitting the widget completes the current UI turn and hands the next-turn context back to the host.
 
 ## Notes
 
@@ -280,7 +280,8 @@ If you do not want to link it globally yet, you can still register the built ser
 - Appearance can also be passed at runtime. If omitted, the widget defaults to dark, compact, and minimal.
 - Mermaid rendering uses `beautiful-mermaid` on the server side, then sends the rendered SVG to the inline app.
 - The interaction model is intentionally turn-based: render widget, stop, submit starts the next turn.
-- Whether the host immediately posts that next-turn message or stages it in chat input is host-specific.
+- The widget now prefers `ui/update-model-context` so capable hosts can accept the submission without routing it through chat input.
+- When a host does not support model-context updates, the widget falls back to `ui/message`, and whether that is posted immediately or staged in chat input remains host-specific.
 - A neutral fallback remains only so stale no-argument tool sessions fail gracefully.
 - The widget UI is now bundled with Tailwind and DaisyUI, so the iframe stays self-contained and does not depend on CDN assets.
 - The code is split by boundary: domain contracts/state, application message building, MCP infrastructure, and presentation rendering so behavior can be tested without coupling everything to the DOM bootstrap or the transport layer.

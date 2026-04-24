@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "ui-mcp": {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "serve:mcp:dev", "--silent"],
+      "cwd": "${workspaceFolder}",
+      "dev": {
+        "watch": [
+          "server.ts",
+          "src/**",
+          "mcp-app.html",
+          "vite.config.ts",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "tsconfig.app.json"
+        ]
+      }
+    }
+  }
+}

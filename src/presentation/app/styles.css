@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "signal-dark";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: oklch(0.24 0.012 255);
+  --color-base-200: oklch(0.28 0.014 255);
+  --color-base-300: oklch(0.34 0.016 255);
+  --color-base-content: oklch(0.93 0.01 255);
+  --color-primary: oklch(0.72 0.104 226);
+  --color-primary-content: oklch(0.2 0.03 226);
+  --color-secondary: oklch(0.76 0.125 78);
+  --color-secondary-content: oklch(0.24 0.026 78);
+  --color-accent: oklch(0.74 0.116 165);
+  --color-accent-content: oklch(0.24 0.026 165);
+  --color-neutral: oklch(0.2 0.01 255);
+  --color-neutral-content: oklch(0.94 0.008 255);
+  --color-info: oklch(0.76 0.08 235);
+  --color-info-content: oklch(0.24 0.028 235);
+  --color-success: oklch(0.79 0.114 158);
+  --color-success-content: oklch(0.24 0.026 158);
+  --color-warning: oklch(0.84 0.13 85);
+  --color-warning-content: oklch(0.24 0.026 85);
+  --color-error: oklch(0.7 0.16 24);
+  --color-error-content: oklch(0.96 0.008 24);
+  --radius-selector: 0.8rem;
+  --radius-field: 0.8rem;
+  --radius-box: 1rem;
+  --size-selector: 0.22rem;
+  --size-field: 0.22rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "signal-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(0.985 0.004 196);
+  --color-base-200: oklch(0.957 0.01 196);
+  --color-base-300: oklch(0.898 0.016 206);
+  --color-base-content: oklch(0.262 0.03 244);
+  --color-primary: oklch(0.5 0.124 217);
+  --color-primary-content: oklch(0.98 0.004 196);
+  --color-secondary: oklch(0.667 0.161 44);
+  --color-secondary-content: oklch(0.242 0.03 44);
+  --color-accent: oklch(0.69 0.151 165);
+  --color-accent-content: oklch(0.218 0.03 165);
+  --color-neutral: oklch(0.286 0.028 244);
+  --color-neutral-content: oklch(0.98 0.004 196);
+  --color-info: oklch(0.721 0.108 229);
+  --color-info-content: oklch(0.242 0.028 229);
+  --color-success: oklch(0.742 0.138 158);
+  --color-success-content: oklch(0.234 0.026 158);
+  --color-warning: oklch(0.82 0.163 84);
+  --color-warning-content: oklch(0.262 0.03 84);
+  --color-error: oklch(0.648 0.184 23);
+  --color-error-content: oklch(0.98 0.004 196);
+  --radius-selector: 0.8rem;
+  --radius-field: 0.8rem;
+  --radius-box: 1rem;
+  --size-selector: 0.22rem;
+  --size-field: 0.22rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: transparent;
+}
+
+#app {
+  min-height: 100%;
+}
+
+.widget-shell {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 0;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.widget-shell[data-density="comfortable"] {
+  gap: 1rem;
+  padding: 1rem;
+  font-size: 14px;
+}
+
+.widget-shell[data-chrome="comfortable"] {
+  box-shadow: 0 18px 40px -30px color-mix(in oklab, var(--color-neutral) 76%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-base-100) 92%, var(--color-base-200)),
+    var(--color-base-100)
+  );
+}
+
+.widget-shell[data-submitted="true"] .widget-fields {
+  opacity: 0.72;
+}
+
+.widget-shell[data-submitted="true"] .choice-card {
+  cursor: default;
+}
+
+.widget-head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.widget-title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.widget-shell[data-density="comfortable"] .widget-title {
+  font-size: 1.28rem;
+}
+
+.widget-description {
+  margin: 0;
+  max-width: 44rem;
+  color: color-mix(in oklab, var(--color-base-content) 74%, transparent);
+}
+
+.widget-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.widget-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.field-help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
+}
+
+.option-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.choice-card {
+  display: block;
+  cursor: pointer;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-base-300) 82%, transparent);
+  background: color-mix(in oklab, var(--color-base-100) 88%, var(--color-base-200));
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.choice-card:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 42%, var(--color-base-300));
+}
+
+.choice-card:has(input:checked) {
+  border-color: color-mix(in oklab, var(--color-primary) 74%, var(--color-base-300));
+  background: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-100));
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 2px solid color-mix(in oklab, var(--color-primary) 72%, transparent);
+  outline-offset: 2px;
+}
+
+.choice-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.72rem 0.8rem;
+}
+
+.range-shell {
+  display: grid;
+  gap: 0.55rem;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-base-300) 82%, transparent);
+  background: color-mix(in oklab, var(--color-base-200) 72%, var(--color-base-100));
+  padding: 0.75rem;
+}
+
+.range-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.widget-footer {
+  display: grid;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.widget-status {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+}
+
+.widget-alert {
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.diagram-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.diagram-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.diagram-zoom-value {
+  min-width: 3.5rem;
+  text-align: center;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.diagram-action-status {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+}
+
+.diagram-stage {
+  overflow: auto;
+  border-radius: 0.95rem;
+  background: color-mix(in oklab, var(--color-base-200) 58%, var(--color-base-100));
+  padding: 0.45rem;
+}
+
+.diagram-canvas-shell {
+  width: max-content;
+  min-width: 100%;
+}
+
+.diagram-canvas {
+  width: max-content;
+}
+
+.diagram-canvas svg {
+  display: block;
+  height: auto;
+  background: transparent;
+  border-radius: 0.75rem;
+}
+
+.diagram-panel {
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--color-base-100) 72%, var(--color-base-200));
+}
+
+.diagram-panel[open] {
+  background: color-mix(in oklab, var(--color-base-100) 76%, var(--color-base-200));
+}
+
+.diagram-summary {
+  cursor: pointer;
+  padding: 0.72rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.diagram-summary::-webkit-details-marker {
+  display: none;
+}
+
+.diagram-summary::after {
+  content: "+";
+  float: right;
+  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+}
+
+.diagram-panel[open] .diagram-summary::after {
+  content: "-";
+}
+
+.diagram-panel[open] .diagram-summary {
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+.diagram-code {
+  margin: 0;
+  overflow: auto;
+  padding: 0 0.85rem 0.85rem;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-base-content) 88%, transparent);
+}
+
+@media (min-width: 560px) {
+  .widget-footer {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .widget-shell {
+    border-radius: 0.85rem;
+    padding: 0.7rem;
+  }
+}

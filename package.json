@@ -1,0 +1,42 @@
+{
+  "name": "ui-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "ui-mcp": "./bin/ui-mcp.js"
+  },
+  "files": [
+    "bin",
+    "build",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:server && npm run build:app",
+    "build:server": "tsc -p tsconfig.json",
+    "build:app": "vite build",
+    "prepack": "npm run build",
+    "serve:mcp:dev": "tsx server.ts",
+    "serve:mcp": "node build/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^0.2.0",
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "beautiful-mermaid": "^1.1.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^24.0.0",
+    "daisyui": "^5.5.19",
+    "tailwindcss": "^4.2.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^4.1.4"
+  }
+}
